@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Weather Dashboard - Check current weather and 5-day forecast for any city">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="weather-dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <div class="weather-app">
+        <header class="app-header">
+            <div class="logo">
+                <i class="fas fa-cloud-sun"></i>
+                <h1>Weather Dashboard</h1>
+            </div>
+        </header>
+
+        <main id="main-content" class="main-content">
+            <section class="search-section">
+                <form id="searchForm" class="search-form" role="search">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="cityInput" placeholder="Enter city name..." 
+                               aria-label="Search city weather" required>
+                        <button type="submit" class="search-btn" aria-label="Search">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="recent-searches" id="recentSearches">
+                    <h3>Recent Searches</h3>
+                    <div class="recent-list" id="recentList">
+                        <!-- Recent searches will be rendered here -->
+                    </div>
+                </div>
+            </section>
+
+            <section class="weather-display" id="weatherDisplay">
+                <!-- Loading State -->
+                <div id="loadingState" class="loading-state" style="display: none;">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading weather data...</p>
+                </div>
+
+                <!-- Error State -->
+                <div id="errorState" class="error-state" style="display: none;">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <h3>Oops! Something went wrong</h3>
+                    <p id="errorMessage">Unable to fetch weather data. Please try again.</p>
+                </div>
+
+                <!-- Weather Content -->
+                <div id="weatherContent" class="weather-content" style="display: none;">
+                    <!-- Current Weather -->
+                    <div class="current-weather">
+                        <div class="weather-main">
+                            <div class="weather-icon" id="weatherIcon">
+                                <i class="fas fa-sun"></i>
+                            </div>
+                            <div class="temperature" id="temperature">
+                                <span class="temp-value">--</span>
+                                <span class="temp-unit">°C</span>
+                            </div>
+                        </div>
+                        <div class="weather-description" id="weatherDescription">
+                            ---
+                        </div>
+                        <div class="location-info">
+                            <h2 id="cityName">--</h2>
+                            <p id="currentDate">--</p>
+                        </div>
+                    </div>
+
+                    <!-- Weather Details -->
+                    <div class="weather-details">
+                        <div class="detail-card">
+                            <i class="fas fa-thermometer-half"></i>
+                            <div class="detail-info">
+                                <span class="detail-label">Feels Like</span>
+                                <span class="detail-value" id="feelsLike">--°C</span>
+                            </div>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fas fa-tint"></i>
+                            <div class="detail-info">
+                                <span class="detail-label">Humidity</span>
+                                <span class="detail-value" id="humidity">--%</span>
+                            </div>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fas fa-wind"></i>
+                            <div class="detail-info">
+                                <span class="detail-label">Wind Speed</span>
+                                <span class="detail-value" id="windSpeed">-- m/s</span>
+                            </div>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fas fa-compress-arrows-alt"></i>
+                            <div class="detail-info">
+                                <span class="detail-label">Pressure</span>
+                                <span class="detail-value" id="pressure">-- hPa</span>
+                            </div>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fas fa-eye"></i>
+                            <div class="detail-info">
+                                <span class="detail-label">Visibility</span>
+                                <span class="detail-value" id="visibility">-- km</span>
+                            </div>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fas fa-sun"></i>
+                            <div class="detail-info">
+                                <span class="detail-label">UV Index</span>
+                                <span class="detail-value" id="uvIndex">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5-Day Forecast -->
+                <div id="forecastSection" class="forecast-section" style="display: none;">
+                    <h3><i class="fas fa-calendar-week"></i> 5-Day Forecast</h3>
+                    <div class="forecast-list" id="forecastList">
+                        <!-- Forecast cards will be rendered here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Welcome/Empty State -->
+            <section class="welcome-state" id="welcomeState">
+                <div class="welcome-content">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h2>Welcome to Weather Dashboard</h2>
+                    <p>Search for a city to get the current weather conditions and 5-day forecast</p>
+                    <div class="suggested-cities">
+                        <p>Try searching for:</p>
+                        <button class="city-chip" data-city="New York">New York</button>
+                        <button class="city-chip" data-city="London">London</button>
+                        <button class="city-chip" data-city="Tokyo">Tokyo</button>
+                        <button class="city-chip" data-city="Sydney">Sydney</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="weather-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GPA Calculator - Calculate your Grade Point Average easily. Login or register to access the calculator.">
+    <title>GPA Calculator - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 20px;
+            color: #555;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .feature-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .cta-buttons .btn {
+            width: auto;
+            padding: 15px 40px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <div class="container">
+        <div class="login-box">
+            <div class="hero">
+                <h1>GPA Calculator</h1>
+                <p>Calculate your Grade Point Average easily and accurately. Track your academic performance with our easy-to-use calculator.</p>
+                
+                <div class="features">
+                    <div class="feature-card">
+                        <h3>📊 Easy to Use</h3>
+                        <p>Simple interface to enter your courses, grades, and credit hours</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🎯 Accurate Results</h3>
+                        <p>Get precise GPA calculations using standard grading scale</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🔒 Secure</h3>
+                        <p>Your data is stored securely and only accessible by you</p>
+                    </div>
+                </div>
+                
+                <div class="cta-buttons">
+                    <a href="login.html" class="btn">Login</a>
+                    <a href="register.html" class="btn btn-secondary">Register</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
